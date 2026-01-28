@@ -211,10 +211,10 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: 12, paddingVertical: 10, borderRadius: 999, backgroundColor: Colors.card, borderWidth: 1, borderColor: Colors.border },
   chipActive: { backgroundColor: Colors.primarySoft, borderColor: Colors.primary },
   chipText: { fontWeight: '900', color: Colors.subtext },
-  chipTextActive: { color: Colors.primary },
+  chipTextActive: { color: Colors.secondary},
 
-  pickerBtn: { flex: 1, backgroundColor: Colors.primarySoft, borderRadius: 999, paddingVertical: 12, alignItems: 'center', borderWidth: 1, borderColor: Colors.border },
-  pickerBtnText: { color: Colors.primary, fontWeight: '900' },
+  pickerBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 999, borderColor: Colors.secondary, paddingVertical: 12, alignItems: 'center', borderWidth: 1, borderColor: Colors.border },
+  pickerBtnText: { color: Colors.secondary, fontWeight: '900' },
 
   deadlineCard: { marginTop: 10, backgroundColor: Colors.card, borderRadius: 16, padding: 12, borderWidth: 1, borderColor: Colors.border },
   deadlineLabel: { fontSize: 12, color: Colors.subtext, fontWeight: '900' },
@@ -223,9 +223,9 @@ const styles = StyleSheet.create({
   clearText: { color: Colors.accent, fontWeight: '900' },
 
   colorSwatch: { width: 34, height: 34, borderRadius: 12, borderWidth: 1, borderColor: Colors.border },
-  colorActive: { borderColor: Colors.primary, borderWidth: 2 },
+  colorActive: { borderColor: Colors.secondary, borderWidth: 1 },
 
-  saveBtn: { marginTop: 18, backgroundColor: Colors.primary, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  saveBtn: { marginTop: 18, backgroundColor: Colors.secondary, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
   saveText: { color: 'white', fontWeight: '900' },
   note: { marginTop: 14, textAlign: 'center', color: Colors.subtext, fontWeight: '700' },
 });

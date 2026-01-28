@@ -37,7 +37,7 @@ export default function AccountScreen() {
     <View style={styles.container}>
       <View style={styles.card}>
         <View style={styles.avatarCircle}>
-          <Image source={require('../../assets/icon.png')} style={{ width: 70, height: 70 }} />
+          <Image source={require('../../assets/adaptive-icon.png')} style={{ width: 60, height: 70 }} />
         </View>
         <Text style={styles.name}>{name || '—'}</Text>
         <Text style={styles.subtitle}>Offline profile • stored on device</Text>
@@ -56,6 +56,6 @@ const styles = StyleSheet.create({
   avatarCircle: { width: 92, height: 92, borderRadius: 46, backgroundColor: Colors.primarySoft, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: Colors.border },
   name: { marginTop: 12, fontSize: 18, fontWeight: '900', color: Colors.text },
   subtitle: { marginTop: 6, fontSize: 12, fontWeight: '700', color: Colors.subtext },
-  resetBtn: { marginTop: 18, backgroundColor: Colors.accentSoft, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: Colors.border },
-  resetText: { color: Colors.accent, fontWeight: '900' }
+  resetBtn: { marginTop: 18, backgroundColor: Colors.secondary, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: Colors.border },
+  resetText: { color: '#fff', fontWeight: '900' }
 });

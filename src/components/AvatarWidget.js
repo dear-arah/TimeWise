@@ -63,5 +63,5 @@ const styles = StyleSheet.create({
   progressTrack: { height: 10, borderRadius: 10, backgroundColor: Colors.primarySoft, marginTop: 8, overflow: 'hidden' },
   progressFill: { height: 10, borderRadius: 10, backgroundColor: Colors.primary },
   subtext: { marginTop: 6, fontSize: 12, color: Colors.subtext },
-  viewProgress: { marginTop: 10, fontSize: 13, fontWeight: '700', color: Colors.primary, alignSelf: 'flex-end' }
+  viewProgress: { marginTop: 10, fontSize: 13, fontWeight: '700', color: '#f5b763', alignSelf: 'flex-end' }
 });

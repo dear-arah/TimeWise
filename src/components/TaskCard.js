@@ -54,7 +54,6 @@ const styles = StyleSheet.create({
     padding: 14,
     borderWidth: 1,
     borderColor: Colors.border,
-    borderLeftWidth: 8,
     flexDirection: 'row',
     gap: 10,
     alignItems: 'center',

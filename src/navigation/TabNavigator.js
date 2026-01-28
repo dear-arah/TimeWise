@@ -1,6 +1,7 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Pressable, View, Text, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../theme/colors';
 
 import HomeScreen from '../screens/HomeScreen';
@@ -10,11 +11,13 @@ import AccountScreen from '../screens/AccountScreen';
 
 const Tab = createBottomTabNavigator();
 
-function TabIcon({ label, focused }) {
+function TabBarIcon({ name, focused }) {
   return (
-    <Text style={{ color: focused ? Colors.primary : Colors.subtext, fontWeight: focused ? '900' : '800', fontSize: 12 }}>
-      {label}
-    </Text>
+    <Ionicons
+      name={focused ? name : `${name}-outline`}
+      size={22}
+      color={focused ? '#f5b763' : Colors.subtext}
+    />
   );
 }
 
@@ -33,22 +36,23 @@ export default function MainTabs({ navigation }) {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
+        tabBarShowLabel: false, // hide text labels
         tabBarStyle: styles.tabBar,
-        tabBarShowLabel: false,
       }}
     >
       <Tab.Screen
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon label="Homepage" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="home" focused={focused} />,
         }}
       />
+
       <Tab.Screen
         name="Calendar"
         component={CalendarScreen}
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon label="Calendar" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="calendar" focused={focused} />,
         }}
       />
 
@@ -56,7 +60,7 @@ export default function MainTabs({ navigation }) {
         name="Add"
         component={HomeScreen}
         options={{
-          tabBarButton: (props) => <PlusButton onPress={() => navigation.navigate('AddTask')} />,
+          tabBarButton: () => <PlusButton onPress={() => navigation.navigate('AddTask')} />,
         }}
       />
 
@@ -64,14 +68,15 @@ export default function MainTabs({ navigation }) {
         name="Progress"
         component={ProgressScreen}
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon label="Progress" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="stats-chart" focused={focused} />,
         }}
       />
+
       <Tab.Screen
         name="Account"
         component={AccountScreen}
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon label="Account" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabBarIcon name="person" focused={focused} />,
         }}
       />
     </Tab.Navigator>
@@ -96,7 +101,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: Colors.primary,
+    backgroundColor: '#f5b763',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,

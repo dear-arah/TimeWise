@@ -78,12 +78,12 @@ export default function CalendarScreen() {
             textSectionTitleColor: Colors.subtext,
             selectedDayBackgroundColor: Colors.primary,
             selectedDayTextColor: '#fff',
-            todayTextColor: Colors.primary,
+            todayTextColor: '#f5b763',
             dayTextColor: Colors.text,
             textDisabledColor: '#c9c9d6',
             dotColor: Colors.accent,
             selectedDotColor: '#fff',
-            arrowColor: Colors.primary,
+            arrowColor: '#f5b763',
             monthTextColor: Colors.text,
             textDayFontWeight: '700',
             textMonthFontWeight: '900',
@@ -134,7 +134,7 @@ export default function CalendarScreen() {
 const styles = StyleSheet.create({
   h1: { fontSize: 22, fontWeight: '900', color: Colors.text, marginBottom: 12 },
   card: { backgroundColor: Colors.card, borderRadius: 20, padding: 10, borderWidth: 1, borderColor: Colors.border },
-  sectionTitle: { marginTop: 14, marginBottom: 10, fontSize: 14, fontWeight: '900', color: Colors.text },
+  sectionTitle: { marginTop: 14, marginBottom: 10, fontSize: 14, fontWeight: '900', color: Colors.secondary },
   empty: { backgroundColor: Colors.card, borderRadius: 18, padding: 16, borderWidth: 1, borderColor: Colors.border },
   emptyTitle: { fontSize: 16, fontWeight: '900', color: Colors.text },
   emptyBody: { marginTop: 6, fontSize: 13, color: Colors.subtext, fontWeight: '700' }

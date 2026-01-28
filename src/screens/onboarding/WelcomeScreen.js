@@ -18,7 +18,7 @@ export default function WelcomeScreen({ navigation, route }) {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Colors.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.container}>
         <Text style={styles.title}>TimeWise</Text>
-        <Text style={styles.subtitle}>Offline task + focus timer, in a soft pastel UI.</Text>
+        <Text style={styles.subtitle}>Manage your time wisely offline.</Text>
 
         <View style={styles.card}>
           <Text style={styles.label}>Name</Text>
@@ -43,12 +43,12 @@ export default function WelcomeScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, justifyContent: 'center' },
-  title: { fontSize: 40, fontWeight: '900', color: Colors.text, textAlign: 'center' },
+  title: { fontSize: 40, fontWeight: '800', color: '#f5b763', textAlign: 'center' },
   subtitle: { marginTop: 8, fontSize: 14, color: Colors.subtext, textAlign: 'center', fontWeight: '700' },
   card: { marginTop: 26, backgroundColor: Colors.card, borderRadius: 20, padding: 16, borderWidth: 1, borderColor: Colors.border },
   label: { fontSize: 12, color: Colors.subtext, fontWeight: '800' },
-  input: { marginTop: 10, backgroundColor: Colors.bg, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: Colors.border, color: Colors.text, fontWeight: '800' },
+  input: { marginTop: 10, backgroundColor: Colors.bg, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: Colors.border, color: Colors.text, fontWeight: '600' },
   btn: { marginTop: 14, backgroundColor: Colors.primary, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
-  btnText: { color: 'white', fontWeight: '900' },
+  btnText: { color: '#9b923c', fontWeight: '500' },
   footer: { marginTop: 18, textAlign: 'center', color: Colors.subtext, fontWeight: '700' }
 });

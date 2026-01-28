@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   block: {
     position: 'absolute',
     height: 18,
-    borderRadius: 10,
+    borderRadius: 0,
     top: (ROW_H - 18) / 2,
     borderWidth: 1,
     borderColor: Colors.border,

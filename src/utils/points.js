@@ -4,7 +4,7 @@
 // +50 points - more than 10 mins but less than an hour
 // +70 points - more than an hour but less than 7 hours
 // +100 points - 7 hours and above
-// Source: TimeWise Project Scope PDF.
+
 export function durationBonusPoints(durationMs) {
   const mins = durationMs / 60000;
   if (mins <= 10) return 20;

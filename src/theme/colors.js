@@ -1,17 +1,18 @@
 export const Colors = {
-  bg: '#F8F5FF',
+  bg: '#ffffff',
   card: '#FFFFFF',
   text: '#1F1F2E',
   subtext: '#5C5C6B',
-  primary: '#7C5CFF',
-  primarySoft: '#E8E2FF',
+  primary: '#ffe788',
+  secondary: '#f5b763',
+  primarySoft: '#fffde9',
   accent: '#FF7AA2',
   accentSoft: '#FFE3EC',
   good: '#3AD29F',
   goodSoft: '#DDF8F0',
   warn: '#FFB020',
   warnSoft: '#FFF1D6',
-  border: '#ECE7FF',
+  border: '#f1eddf',
   shadow: 'rgba(31,31,46,0.12)',
 };
 

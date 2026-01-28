@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, BackHandler, Alert, Modal } from 'react-native';
+import { View, Text, StyleSheet, Pressable, BackHandler, Alert, Modal, Image } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import dayjs from 'dayjs';
 import { Colors } from '../theme/colors';
@@ -30,7 +30,6 @@ export default function FocusScreen() {
   const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(true);
   const [sessionId, setSessionId] = useState(null);
-  const [canExit, setCanExit] = useState(false);
 
   const [showCongrats, setShowCongrats] = useState(false);
   const [earnedPoints, setEarnedPoints] = useState(0);
@@ -38,6 +37,10 @@ export default function FocusScreen() {
   const startAtRef = useRef(Date.now());
   const elapsedRef = useRef(0);
   const intervalRef = useRef(null);
+
+  // Guard refs so navigation checks never use stale state
+  const canExitRef = useRef(false);
+  const removeGuardRef = useRef(null);
 
   useEffect(() => {
     (async () => {
@@ -67,8 +70,8 @@ export default function FocusScreen() {
       setSessionId(sid);
 
       // Block leaving until completion (in-app + Android back)
-      const removeGuard = navigation.addListener('beforeRemove', (e) => {
-        if (canExit) return;
+      removeGuardRef.current = navigation.addListener('beforeRemove', (e) => {
+        if (canExitRef.current) return;
         e.preventDefault();
         Alert.alert('Focus Mode', 'Finish or complete the task to exit.', [{ text: 'OK' }]);
       });
@@ -76,11 +79,12 @@ export default function FocusScreen() {
       const bh = BackHandler.addEventListener('hardwareBackPress', () => true);
 
       return () => {
-        removeGuard();
+        removeGuardRef.current?.();
+        removeGuardRef.current = null;
         bh.remove();
       };
     })();
-  }, [taskId, navigation, canExit]);
+  }, [taskId, navigation]);
 
   useEffect(() => {
     intervalRef.current = setInterval(() => {
@@ -136,13 +140,21 @@ export default function FocusScreen() {
       await updateTask(task.id, { notificationId: null });
     } catch (_) {}
 
-    // Allow leaving and show congratulatory modal
-    setCanExit(true);
+    // IMPORTANT: flip the guard immediately via ref so navigation won't block
+    canExitRef.current = true;
+
+    // Now show congratulatory modal
     setShowCongrats(true);
   }
 
   function goHome() {
+    // Remove guard immediately to avoid any "Finish or complete..." prompts
+    canExitRef.current = true;
+    removeGuardRef.current?.();
+    removeGuardRef.current = null;
+
     setShowCongrats(false);
+
     // Reset stack to Main (Homepage). This fully exits Focus.
     navigation.reset({
       index: 0,
@@ -159,6 +171,7 @@ export default function FocusScreen() {
       {!!task.description && <Text style={styles.desc} numberOfLines={3}>{task.description}</Text>}
 
       <View style={[styles.timerCard, { borderLeftColor: task.color || Colors.primarySoft }]}>
+        <Image source={require('../../assets/focus-icon.png')} style={{ width: 125, height: 100, alignSelf: 'center', marginBottom: 1 }} />
         <Text style={styles.timerText}>{formatMs(elapsed)}</Text>
         <Text style={styles.timerHint}>Timer is running. Minimize distractions.</Text>
 
@@ -171,16 +184,13 @@ export default function FocusScreen() {
           </Pressable>
         </View>
 
-        <Text style={styles.note}>
-          Note: Mobile OS limitations prevent blocking the device Home button.
-          This screen blocks in-app navigation and the Android back button.
-        </Text>
       </View>
 
       <Modal visible={showCongrats} transparent animationType="fade">
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Well done! 🎉</Text>
+            <Image source={require('../../assets/celebrate-icon.png')} style={{ width: 180, height: 220 }} />
+            <Text style={styles.modalTitle}>Well done!</Text>
             <Text style={styles.modalBody}>Task Complete</Text>
             <View style={styles.modalPill}>
               <Text style={styles.modalPillText}>+{earnedPoints} points</Text>
@@ -198,17 +208,17 @@ export default function FocusScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.bg, padding: 16, justifyContent: 'center' },
-  mode: { textAlign: 'center', fontSize: 12, color: Colors.subtext, fontWeight: '900', marginBottom: 10 },
+  mode: { textAlign: 'center', fontSize: 12, color: Colors.secondary, fontWeight: '900', marginBottom: 10 },
   taskTitle: { textAlign: 'center', fontSize: 20, fontWeight: '900', color: Colors.text },
   desc: { textAlign: 'center', marginTop: 8, fontSize: 13, color: Colors.subtext, fontWeight: '700', lineHeight: 18 },
-  timerCard: { marginTop: 22, backgroundColor: Colors.card, borderRadius: 22, padding: 16, borderWidth: 1, borderColor: Colors.border, borderLeftWidth: 10 },
+  timerCard: { marginTop: 22, backgroundColor: Colors.card, borderRadius: 22, padding: 16, borderWidth: 1, borderColor: Colors.border },
   timerText: { textAlign: 'center', fontSize: 48, fontWeight: '900', color: Colors.text, letterSpacing: 1 },
   timerHint: { marginTop: 8, textAlign: 'center', color: Colors.subtext, fontWeight: '700' },
   row: { flexDirection: 'row', gap: 12, marginTop: 18 },
   primaryBtn: { flex: 1, backgroundColor: Colors.primary, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
   primaryText: { color: 'white', fontWeight: '900' },
-  secondaryBtn: { flex: 1, backgroundColor: Colors.primarySoft, borderRadius: 999, paddingVertical: 12, alignItems: 'center', borderWidth: 1, borderColor: Colors.border },
-  secondaryText: { color: Colors.primary, fontWeight: '900' },
+  secondaryBtn: { flex: 1, backgroundColor: Colors.primarySoft, borderRadius: 999, borderColor: Colors.secondary, paddingVertical: 12, alignItems: 'center', borderWidth: 1, borderColor: Colors.border },
+  secondaryText: { color: Colors.subtext, fontWeight: '800' },
   note: { marginTop: 14, fontSize: 11, color: Colors.subtext, fontWeight: '700', lineHeight: 16 },
 
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', justifyContent: 'center', alignItems: 'center', padding: 20 },

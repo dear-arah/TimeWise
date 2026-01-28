@@ -51,7 +51,6 @@ export default function ProgressScreen() {
   function nextMonth() {
     setMonthKey(dayjs(monthKey + '-01').add(1, 'month').format('YYYY-MM'));
   }
-
   function prevDay() {
     setDateKey(dayjs(dateKey).subtract(1, 'day').format('YYYY-MM-DD'));
   }
@@ -112,17 +111,17 @@ export default function ProgressScreen() {
 const styles = StyleSheet.create({
   h1: { fontSize: 22, fontWeight: '900', color: Colors.text, marginBottom: 12 },
   statRow: { flexDirection: 'row', marginBottom: 16 },
-  sectionTitle: { marginTop: 16, marginBottom: 10, fontSize: 14, fontWeight: '900', color: Colors.text },
+  sectionTitle: { marginTop: 16, marginBottom: 10, fontSize: 14, fontWeight: '900', color: Colors.secondary },
   dayNav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  dayBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: Colors.primarySoft, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: Colors.border },
-  dayBtnText: { fontSize: 22, fontWeight: '900', color: Colors.primary },
+  dayBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: Colors.primarySoft, borderColor: Colors.secondary, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: Colors.border },
+  dayBtnText: { fontSize: 22, fontWeight: '900', color: Colors.secondary, marginBottom: 8 },
   dayLabel: { fontSize: 14, fontWeight: '900', color: Colors.text },
   empty: { backgroundColor: Colors.card, borderRadius: 18, padding: 16, borderWidth: 1, borderColor: Colors.border },
   emptyTitle: { fontSize: 16, fontWeight: '900', color: Colors.text },
   emptyBody: { marginTop: 6, fontSize: 13, color: Colors.subtext, fontWeight: '700' },
   completedCard: { backgroundColor: Colors.card, borderRadius: 18, padding: 14, borderWidth: 1, borderColor: Colors.border, borderLeftWidth: 8, marginBottom: 10 },
     completedRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-    colorSwatchSmall: { width: 14, height: 14, borderRadius: 4, borderWidth: 1, borderColor: Colors.border },
+    colorSwatchSmall: { width: 14, height: 14, borderRadius: 2, borderWidth: 1, borderColor: Colors.border },
   completedTitle: { fontSize: 14, fontWeight: '900', color: Colors.text },
   completedMeta: { marginTop: 4, fontSize: 12, fontWeight: '700', color: Colors.subtext },
   footnote: { marginTop: 16, fontSize: 11, color: Colors.subtext, fontWeight: '700', lineHeight: 16 }
